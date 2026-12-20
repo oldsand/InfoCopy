@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="證件快抄" />
+  <title>證件快抄｜姓名與證件編號快速複製</title>
+  <link rel="icon" id="appFavicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230f766e'/%3E%3Crect x='34' y='52' width='124' height='88' rx='16' fill='%23ffffff' fill-opacity='0.96'/%3E%3Ccircle cx='68' cy='88' r='13' fill='%230f766e'/%3E%3Cpath d='M48 122c0-11 9-18 20-18s20 7 20 18' fill='%230f766e'/%3E%3Crect x='100' y='78' width='42' height='9' rx='4.5' fill='%2314b8a6'/%3E%3Crect x='100' y='96' width='34' height='9' rx='4.5' fill='%2394a3b8'/%3E%3Crect x='100' y='114' width='26' height='9' rx='4.5' fill='%23cbd5e1'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230f766e'/%3E%3Crect x='34' y='52' width='124' height='88' rx='16' fill='%23ffffff' fill-opacity='0.96'/%3E%3Ccircle cx='68' cy='88' r='13' fill='%230f766e'/%3E%3Cpath d='M48 122c0-11 9-18 20-18s20 7 20 18' fill='%230f766e'/%3E%3Crect x='100' y='78' width='42' height='9' rx='4.5' fill='%2314b8a6'/%3E%3Crect x='100' y='96' width='34' height='9' rx='4.5' fill='%2394a3b8'/%3E%3Crect x='100' y='114' width='26' height='9' rx='4.5' fill='%23cbd5e1'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwaManifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E8%AD%89%E4%BB%B6%E5%BF%AB%E6%8A%84%22%2C%22short_name%22%3A%22%E8%AD%89%E4%BB%B6%E5%BF%AB%E6%8A%84%22%2C%22description%22%3A%22%E6%9C%AC%E6%A9%9F%E5%84%B2%E5%AD%98%E5%A7%93%E5%90%8D%E3%80%81%E8%AD%89%E4%BB%B6%E7%B7%A8%E8%99%9F%E8%88%87%E9%9B%BB%E8%A9%B1%EF%BC%8C%E4%B8%80%E9%8D%B5%E8%A4%87%E8%A3%BD%E5%88%B0%E5%89%AA%E8%B2%BC%E7%B0%BF%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%230f766e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'42'%20fill%3D'%25230f766e'%2F%253E%253Crect%20x%3D'34'%20y%3D'52'%20width%3D'124'%20height%3D'88'%20rx%3D'16'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'68'%20cy%3D'88'%20r%3D'13'%20fill%3D'%25230f766e'%2F%253E%253Cpath%20d%3D'M48%20122c0-11%209-18%2020-18s20%207%2020%2018'%20fill%3D'%25230f766e'%2F%253E%253Crect%20x%3D'100'%20y%3D'78'%20width%3D'42'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%252314b8a6'%2F%253E%253Crect%20x%3D'100'%20y%3D'96'%20width%3D'34'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%252394a3b8'%2F%253E%253Crect%20x%3D'100'%20y%3D'114'%20width%3D'26'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%2523cbd5e1'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'42'%20fill%3D'%25230f766e'%2F%253E%253Crect%20x%3D'34'%20y%3D'52'%20width%3D'124'%20height%3D'88'%20rx%3D'16'%20fill%3D'%2523ffffff'%2F%253E%253Ccircle%20cx%3D'68'%20cy%3D'88'%20r%3D'13'%20fill%3D'%25230f766e'%2F%253E%253Cpath%20d%3D'M48%20122c0-11%209-18%2020-18s20%207%2020%2018'%20fill%3D'%25230f766e'%2F%253E%253Crect%20x%3D'100'%20y%3D'78'%20width%3D'42'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%252314b8a6'%2F%253E%253Crect%20x%3D'100'%20y%3D'96'%20width%3D'34'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%252394a3b8'%2F%253E%253Crect%20x%3D'100'%20y%3D'114'%20width%3D'26'%20height%3D'9'%20rx%3D'4.5'%20fill%3D'%2523cbd5e1'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --surface-edit: #f0fdfa;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-focus: #0f766e;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
+      --primary-text: #0f766e;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-header: rgba(15, 23, 42, 0.9);
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --surface-edit: #042f2e;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --border-focus: #2dd4bf;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --primary: #0d9488;
+      --primary-hover: #14b8a6;
+      --primary-soft: #134e4a;
+      --primary-text: #5eead4;
+      --success: #10b981;
+      --success-soft: #064e3b;
+      --danger: #ef4444;
+      --danger-soft: #450a0a;
+      --warning: #f59e0b;
+      --warning-soft: #451a03;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .icon-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: var(--border-focus);
+    }
+
+    .install-chip {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-focus);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    .install-chip:hover {
+      filter: brightness(0.96);
+    }
+
+    .install-chip:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 420px) {
+      .install-chip span {
+        display: none;
+      }
+      .install-chip {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 10px;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+    }
+
+    /* Toolbar: Search + Add */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-danger {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Info Strip */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      padding: 0 2px;
+      flex-wrap: wrap;
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    /* Card List */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .person-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .person-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .person-card.editing {
+      border: 2px solid var(--border-focus);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .person-card.pinned {
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Status Strip Toggle All Button */
+    .strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      transition: background 0.15s;
+    }
+
+    .person-card.collapsed .card-header {
+      border-bottom: none;
+      background: var(--surface);
+    }
+
+    .person-card.collapsed .card-header:hover {
+      background: var(--surface-muted);
+    }
+
+    .person-card.editing .card-header {
+      background: var(--surface-edit);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-toggle-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .card-toggle-trigger:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .extender-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.15s, color 0.15s;
+    }
+
+    .card-toggle-trigger:hover .extender-chevron {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .person-card.expanded .extender-chevron {
+      transform: rotate(180deg);
+      color: var(--primary-text);
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-name-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .mode-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .mode-pill.view {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .mode-pill.edit {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .mode-pill.sample {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .mini-btn.icon-only {
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .mini-btn.pinned-active {
+      background: var(--primary-soft);
+      border-color: var(--border-focus);
+      color: var(--primary-text);
+    }
+
+    .mini-btn.delete-btn:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* View Mode Fields */
+    .card-body {
+      padding: 6px 14px 12px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .field-row:last-child {
+      border-bottom: none;
+    }
+
+    .field-info {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .field-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.35;
+    }
+
+    .field-value.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .field-value.empty {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .copy-btn {
+      height: 38px;
+      min-width: 78px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-focus);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.35;
+      border-color: var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Edit Mode Form */
+    .edit-form {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .preset-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--border-focus);
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    .id-input-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .id-input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .form-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .edit-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .edit-footer .btn-primary,
+    .edit-footer .btn-secondary {
+      min-width: 96px;
+      height: 42px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .empty-desc {
+      font-size: 0.88rem;
+      margin: 0 0 18px;
+    }
+
+    /* Floating Add Button */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      z-index: 35;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .fab:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .download-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-card strong {
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <circle cx="8" cy="11" r="2"></circle>
+            <path d="M5.5 16c.5-1.5 1.5-2.2 2.5-2.2s2 .7 2.5 2.2"></path>
+            <line x1="13" y1="10" x2="19" y2="10"></line>
+            <line x1="13" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">證件快抄</div>
+          <div class="brand-sub">本機儲存・一鍵複製剪貼簿</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnMaskToggle" class="icon-btn" type="button" title="私隱遮蔽顯示" aria-label="切換私隱遮蔽顯示">
+          <svg id="maskIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg id="maskIconClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+            <line x1="2" y1="2" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="btnThemeToggle" class="icon-btn" type="button" title="切換淺色/深色模式" aria-label="切換主題">
+          <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="btnBackup" class="icon-btn" type="button" title="備份與資料管理" aria-label="備份與資料管理">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+
+        <button id="btn-install-pwa" class="install-chip" type="button" title="加入主畫面作為 App 使用" aria-label="加入主畫面作為 App 使用">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="14"></line>
+            <line x1="9" y1="11" x2="15" y2="11"></line>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>加入主畫面</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜尋姓名、證件編號或電話..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <button id="btnAddPerson" class="btn-primary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        新增人員
+      </button>
+    </div>
+
+    <div class="status-strip">
+      <div class="strip-left">
+        <span id="recordCount">共 0 筆資料</span>
+        <button id="btnToggleAll" class="link-btn" type="button">展開全部</button>
+      </div>
+      <span class="local-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        僅存於本機，絕不上傳
+      </span>
+    </div>
+
+    <section id="cardsList" class="cards-list" aria-live="polite"></section>
+  </main>
+
+  <button id="fabAdd" class="fab" type="button" title="新增人員" aria-label="新增人員">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">確認操作</h2>
+        <button class="icon-btn" type="button" data-close-modal="confirmModal" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:var(--text);"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" type="button" data-close-modal="confirmModal">取消</button>
+        <button id="confirmOkBtn" class="btn-danger" type="button">確認刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android Add to Home Screen Confirm Modal -->
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="installTitle" class="modal-title">加入主畫面作為 App 使用</h2>
+        <button class="icon-btn" type="button" data-close-modal="installModal" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="pwaInstallMsg" style="margin:0;color:var(--text);font-size:0.98rem;font-weight:600;">是否將「證件快抄」加入主畫面，以獨立 App 模式使用？</p>
+        <p id="pwaInstallStatus" style="margin:0;font-size:0.84rem;color:var(--text-secondary);">按下「加入主畫面」後，瀏覽器會直接彈出確認視窗把此工具加到你嘅主畫面。</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" type="button" data-close-modal="installModal">取消</button>
+        <button id="btnTriggerNativeInstall" class="btn-primary" type="button">加入主畫面</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Data Management Modal -->
+  <div id="backupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="backupTitle" class="modal-title">備份與資料管理</h2>
+        <button class="icon-btn" type="button" data-close-modal="backupModal" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-card">
+          <strong>匯出備份 (JSON)</strong>
+          <span style="font-size:0.82rem;">將所有人員資料下載為 JSON 檔案，方便轉移到另一部手機或備份。</span>
+          <button id="btnExportJson" class="btn-primary" type="button">匯出所有資料</button>
+        </div>
+
+        <div class="setting-card">
+          <strong>匯入備份 (JSON)</strong>
+          <span style="font-size:0.82rem;">由之前匯出嘅 JSON 備份還原資料（會合併新記錄，相同編號則更新）。</span>
+          <button id="btnImportJson" class="btn-secondary" type="button">選擇 JSON 檔案匯入</button>
+          <input id="importFileInput" class="hidden-input" type="file" accept=".json,application/json" />
+        </div>
+
+        <div class="setting-card" style="border-color:var(--danger-soft);">
+          <strong style="color:var(--danger);">清空所有資料</strong>
+          <span style="font-size:0.82rem;">永久刪除儲存在此瀏覽器內的所有人員與證件資料。</span>
+          <button id="btnClearAll" class="btn-danger" type="button">清空本機資料</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" type="button" data-close-modal="backupModal">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'id_quick_copy_records_v1';
+      const SETTINGS_KEY = 'id_quick_copy_settings_v1';
+
+      const ID1_PRESETS = ['澳門居民身份證', '香港身份證', '內地身份證'];
+      const ID2_PRESETS = ['回鄉證', '特區護照', '通行證'];
+
+      // State
+      let records = [];
+      let settings = { maskIds: false, theme: 'light' };
+      let editingIds = new Set();
+      let draftNewIds = new Set();
+      let expandedIds = new Set();
+      let searchQuery = '';
+      let deferredPrompt = null;
+      let pendingConfirmCallback = null;
+      let toastTimer = null;
+
+      // Safe localStorage wrappers
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function generateId() {
+        return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getInitialSample() {
+        return [
+          {
+            id: 'sample_demo_1',
+            name: '陳大文',
+            id1Label: '證件編號 1',
+            id1Number: '1234567(8)',
+            id2Label: '證件編號 2',
+            id2Number: 'M12345678',
+            phone: '6612 3456',
+            pinned: true,
+            isSample: true,
+            updatedAt: Date.now()
+          }
+        ];
+      }
+
+      function loadState() {
+        const rawSettings = safeGetStorage(SETTINGS_KEY);
+        if (rawSettings) {
+          try {
+            const parsed = JSON.parse(rawSettings);
+            settings = {
+              maskIds: Boolean(parsed.maskIds),
+              theme: parsed.theme === 'dark' ? 'dark' : 'light'
+            };
+          } catch (_) {
+            settings = { maskIds: false, theme: 'light' };
+          }
+        }
+
+        const rawRecords = safeGetStorage(STORAGE_KEY);
+        if (rawRecords) {
+          try {
+            const parsed = JSON.parse(rawRecords);
+            if (Array.isArray(parsed)) {
+              records = parsed.map(normalizeRecord);
+            } else {
+              records = getInitialSample();
+            }
+          } catch (_) {
+            records = getInitialSample();
+          }
+        } else {
+          records = getInitialSample();
+          saveRecords();
+        }
+      }
+
+      function normalizeRecord(item) {
+        return {
+          id: typeof item.id === 'string' && item.id ? item.id : generateId(),
+          name: String(item.name ?? '').trim(),
+          id1Label: String(item.id1Label ?? '證件編號 1').trim() || '證件編號 1',
+          id1Number: String(item.id1Number ?? '').trim(),
+          id2Label: String(item.id2Label ?? '證件編號 2').trim() || '證件編號 2',
+          id2Number: String(item.id2Number ?? '').trim(),
+          phone: String(item.phone ?? '').trim(),
+          pinned: Boolean(item.pinned),
+          isSample: Boolean(item.isSample),
+          updatedAt: Number(item.updatedAt) || Date.now()
+        };
+      }
+
+      function saveRecords() {
+        safeSetStorage(STORAGE_KEY, JSON.stringify(records));
+      }
+
+      function saveSettings() {
+        safeSetStorage(SETTINGS_KEY, JSON.stringify(settings));
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', settings.theme);
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        const meta = document.getElementById('metaThemeColor');
+        if (settings.theme === 'dark') {
+          sun.style.display = 'block';
+          moon.style.display = 'none';
+          meta.setAttribute('content', '#0b1120');
+        } else {
+          sun.style.display = 'none';
+          moon.style.display = 'block';
+          meta.setAttribute('content', '#0f766e');
+        }
+      }
+
+      function applyMaskIcon() {
+        const openIcon = document.getElementById('maskIconOpen');
+        const closedIcon = document.getElementById('maskIconClosed');
+        const btn = document.getElementById('btnMaskToggle');
+        if (settings.maskIds) {
+          openIcon.style.display = 'none';
+          closedIcon.style.display = 'block';
+          btn.classList.add('active');
+        } else {
+          openIcon.style.display = 'block';
+          closedIcon.style.display = 'none';
+          btn.classList.remove('active');
+        }
+      }
+
+      function maskValue(value) {
+        if (!value || !settings.maskIds) return value;
+        const len = value.length;
+        if (len <= 3) return '•'.repeat(len);
+        if (len <= 6) return value.slice(0, 1) + '•'.repeat(len - 2) + value.slice(-1);
+        return value.slice(0, 2) + '•'.repeat(Math.min(len - 4, 6)) + value.slice(-2);
+      }
+
+      function maskName(name) {
+        if (!name || !settings.maskIds) return name;
+        const trimmed = name.trim();
+        const chars = Array.from(trimmed);
+        if (chars.length <= 1) return trimmed;
+        const dots = '•'.repeat(Math.min(chars.length - 1, 6));
+        return dots + chars[chars.length - 1];
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2000);
+      }
+
+      async function copyText(text, label, buttonEl) {
+        if (!text) return;
+        let success = false;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            success = true;
+          }
+        } catch (_) {
+          success = false;
+        }
+
+        if (!success) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            success = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (_) {
+            success = false;
+          }
+        }
+
+        if (success) {
+          showToast('已複製「' + label + '」到剪貼簿');
+          if (buttonEl) {
+            const originalHtml = buttonEl.dataset.originalHtml || buttonEl.innerHTML;
+            buttonEl.dataset.originalHtml = originalHtml;
+            buttonEl.classList.add('copied');
+            buttonEl.innerHTML =
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>已複製';
+            setTimeout(() => {
+              if (document.body.contains(buttonEl)) {
+                buttonEl.classList.remove('copied');
+                buttonEl.innerHTML = originalHtml;
+              }
+            }, 1400);
+          }
+        } else {
+          showToast('複製失敗，請手動選取文字複製');
+        }
+      }
+
+      function getFilteredRecords() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = records.filter((rec) => {
+          if (editingIds.has(rec.id)) return true;
+          if (!q) return true;
+          return [rec.name, rec.id1Label, rec.id1Number, rec.id2Label, rec.id2Number, rec.phone]
+            .some((field) => String(field ?? '').toLowerCase().includes(q));
+        });
+
+        filtered.sort((a, b) => {
+          const aDraft = draftNewIds.has(a.id) ? 1 : 0;
+          const bDraft = draftNewIds.has(b.id) ? 1 : 0;
+          if (aDraft !== bDraft) return bDraft - aDraft;
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+
+        return filtered;
+      }
+
+      function renderCards() {
+        const listEl = document.getElementById('cardsList');
+        const countEl = document.getElementById('recordCount');
+        const savedCount = records.filter((r) => !draftNewIds.has(r.id)).length;
+        const filtered = getFilteredRecords();
+
+        countEl.textContent = searchQuery.trim()
+          ? `搜尋到 ${filtered.length} / ${savedCount} 筆資料`
+          : `共 ${savedCount} 筆資料`;
+
+        const toggleAllBtn = document.getElementById('btnToggleAll');
+        const viewableFiltered = filtered.filter((r) => !editingIds.has(r.id));
+        if (toggleAllBtn) {
+          if (viewableFiltered.length === 0) {
+            toggleAllBtn.style.display = 'none';
+          } else {
+            toggleAllBtn.style.display = 'inline-block';
+            const allExpanded = viewableFiltered.every((r) => expandedIds.has(r.id));
+            toggleAllBtn.textContent = allExpanded ? '全部收合' : '展開全部';
+          }
+        }
+
+        if (filtered.length === 0) {
+          if (searchQuery.trim()) {
+            listEl.innerHTML = `
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <p class="empty-title">搵唔到符合「${escapeHtml(searchQuery.trim())}」嘅資料</p>
+                <p class="empty-desc">試下轉用其他姓名、證件號碼或電話關鍵字搜尋。</p>
+                <button id="btnResetSearch" class="btn-secondary" type="button">清除搜尋條件</button>
+              </div>
+            `;
+            const resetBtn = document.getElementById('btnResetSearch');
+            if (resetBtn) {
+              resetBtn.addEventListener('click', () => {
+                searchQuery = '';
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchClear').classList.remove('visible');
+                renderCards();
+              });
+            }
+          } else {
+            listEl.innerHTML = `
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                </div>
+                <p class="empty-title">暫時未有人員資料</p>
+                <p class="empty-desc">按「新增人員」輸入姓名、兩個證件編號同聯絡電話，儲存後就可以一鍵複製！</p>
+                <button id="btnEmptyAdd" class="btn-primary" type="button">立即新增第一筆資料</button>
+              </div>
+            `;
+            const emptyAdd = document.getElementById('btnEmptyAdd');
+            if (emptyAdd) {
+              emptyAdd.addEventListener('click', addNewPerson);
+            }
+          }
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((rec) => {
+          const isEditing = editingIds.has(rec.id);
+          return isEditing ? renderEditCard(rec) : renderViewCard(rec);
+        }).join('');
+      }
+
+      function getAvatarChar(name) {
+        const clean = (name || '').trim();
+        return clean ? clean.charAt(0).toUpperCase() : '?';
+      }
+
+      function renderViewFieldRow(label, value, isMono, maskMode) {
+        const hasValue = Boolean(value && value.trim());
+        let displayText = '未填寫';
+        if (hasValue) {
+          if (maskMode === 'name') {
+            displayText = maskName(value);
+          } else if (maskMode === 'id') {
+            displayText = maskValue(value);
+          } else {
+            displayText = value;
+          }
+        }
+        return `
+          <div class="field-row">
+            <div class="field-info" ${hasValue ? `data-action="copy-field" data-label="${escapeHtml(label)}" data-value="${escapeHtml(value)}"` : ''} title="${hasValue ? '點擊複製' : ''}">
+              <div class="field-label">${escapeHtml(label)}</div>
+              <div class="field-value ${isMono ? 'mono' : ''} ${hasValue ? '' : 'empty'}">${escapeHtml(displayText)}</div>
+            </div>
+            <button
+              class="copy-btn"
+              type="button"
+              data-action="copy-btn"
+              data-label="${escapeHtml(label)}"
+              data-value="${escapeHtml(value)}"
+              ${hasValue ? '' : 'disabled'}
+              aria-label="複製${escapeHtml(label)}"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              複製
+            </button>
+          </div>
+        `;
+      }
+
+      function renderViewCard(rec) {
+        const rawName = rec.name || '未命名人員';
+        const headerDisplayName = rec.name ? maskName(rec.name) : '未命名人員';
+        const isExpanded = expandedIds.has(rec.id);
+        const sampleBadge = rec.isSample ? '<span class="mode-pill sample">範例</span>' : '';
+        const filledCount = [rec.id1Number, rec.id2Number, rec.phone].filter((v) => Boolean(v && v.trim())).length;
+        const hintText = isExpanded ? '可閱模式・點擊姓名收合' : `點擊展開證件與電話（${filledCount} 項已填）`;
+        return `
+          <article class="person-card ${rec.pinned ? 'pinned' : ''} ${isExpanded ? 'expanded' : 'collapsed'}" data-id="${escapeHtml(rec.id)}">
+            <div class="card-header">
+              <button
+                class="card-toggle-trigger"
+                type="button"
+                data-action="toggle-expand"
+                data-id="${escapeHtml(rec.id)}"
+                aria-expanded="${isExpanded ? 'true' : 'false'}"
+                aria-label="${isExpanded ? '收合' : '展開'}${escapeHtml(headerDisplayName)}詳細資料"
+              >
+                <div class="avatar" aria-hidden="true">${escapeHtml(getAvatarChar(rawName))}</div>
+                <div class="card-name-wrap">
+                  <div class="card-name-row">
+                    <span class="card-name">${escapeHtml(headerDisplayName)}</span>
+                    ${isExpanded ? '<span class="mode-pill view">可閱</span>' : ''}
+                    ${sampleBadge}
+                  </div>
+                  <div class="card-subtitle">${escapeHtml(hintText)}</div>
+                </div>
+                <span class="extender-chevron" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="card-actions">
+                <button class="mini-btn icon-only ${rec.pinned ? 'pinned-active' : ''}" type="button" data-action="pin" data-id="${escapeHtml(rec.id)}" title="${rec.pinned ? '取消置頂' : '置頂此人'}" aria-label="${rec.pinned ? '取消置頂' : '置頂'}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${rec.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </button>
+                <button class="mini-btn" type="button" data-action="edit" data-id="${escapeHtml(rec.id)}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                  編輯
+                </button>
+                <button class="mini-btn icon-only delete-btn" type="button" data-action="delete" data-id="${escapeHtml(rec.id)}" title="刪除" aria-label="刪除">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            ${isExpanded ? `
+              <div class="card-body">
+                ${renderViewFieldRow('姓名', rec.name, false, 'name')}
+                ${renderViewFieldRow(rec.id1Label || '證件編號 1', rec.id1Number, true, 'id')}
+                ${renderViewFieldRow(rec.id2Label || '證件編號 2', rec.id2Number, true, 'id')}
+                ${renderViewFieldRow('聯絡電話', rec.phone, true, 'plain')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      function renderEditCard(rec) {
+        const isNew = draftNewIds.has(rec.id);
+        const title = isNew ? '新增人員資料' : (rec.name || '編輯人員資料');
+        const id1Chips = ID1_PRESETS.map((label) =>
+          `<button class="preset-chip" type="button" data-action="preset-label" data-target="id1Label" data-id="${escapeHtml(rec.id)}" data-label="${escapeHtml(label)}">${escapeHtml(label)}</button>`
+        ).join('');
+        const id2Chips = ID2_PRESETS.map((label) =>
+          `<button class="preset-chip" type="button" data-action="preset-label" data-target="id2Label" data-id="${escapeHtml(rec.id)}" data-label="${escapeHtml(label)}">${escapeHtml(label)}</button>`
+        ).join('');
+
+        return `
+          <article class="person-card editing" data-id="${escapeHtml(rec.id)}">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="avatar" aria-hidden="true">${isNew ? '+' : escapeHtml(getAvatarChar(rec.name))}</div>
+                <div class="card-name-wrap">
+                  <div class="card-name-row">
+                    <span class="card-name">${escapeHtml(title)}</span>
+                    <span class="mode-pill edit">編輯模式</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-actions">
+                ${!isNew ? `
+                  <button class="mini-btn icon-only delete-btn" type="button" data-action="delete" data-id="${escapeHtml(rec.id)}" title="刪除" aria-label="刪除">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+            <form class="edit-form" data-form-id="${escapeHtml(rec.id)}" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="name_${escapeHtml(rec.id)}">姓名</label>
+                <input id="name_${escapeHtml(rec.id)}" name="name" class="form-input" type="text" value="${escapeHtml(rec.name)}" placeholder="例如：陳大文" autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="id1Number_${escapeHtml(rec.id)}">證件編號 1</label>
+                  <div class="preset-chips">${id1Chips}</div>
+                </div>
+                <div class="id-input-grid">
+                  <input id="id1Label_${escapeHtml(rec.id)}" name="id1Label" class="form-input" type="text" value="${escapeHtml(rec.id1Label)}" placeholder="證件名稱" autocomplete="off" />
+                  <input id="id1Number_${escapeHtml(rec.id)}" name="id1Number" class="form-input mono" type="text" value="${escapeHtml(rec.id1Number)}" placeholder="輸入第一個證件編號" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="id2Number_${escapeHtml(rec.id)}">證件編號 2</label>
+                  <div class="preset-chips">${id2Chips}</div>
+                </div>
+                <div class="id-input-grid">
+                  <input id="id2Label_${escapeHtml(rec.id)}" name="id2Label" class="form-input" type="text" value="${escapeHtml(rec.id2Label)}" placeholder="證件名稱" autocomplete="off" />
+                  <input id="id2Number_${escapeHtml(rec.id)}" name="id2Number" class="form-input mono" type="text" value="${escapeHtml(rec.id2Number)}" placeholder="輸入第二個證件編號" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone_${escapeHtml(rec.id)}">聯絡電話</label>
+                <input id="phone_${escapeHtml(rec.id)}" name="phone" class="form-input mono" type="tel" value="${escapeHtml(rec.phone)}" placeholder="例如：6612 3456 或 +853 66123456" autocomplete="off" />
+              </div>
+
+              <div id="error_${escapeHtml(rec.id)}" class="form-error">請至少輸入「姓名」或任何一項證件／電話資料再儲存。</div>
+
+              <div class="edit-footer">
+                <button class="btn-secondary" type="button" data-action="cancel" data-id="${escapeHtml(rec.id)}">取消</button>
+                <button class="btn-primary" type="submit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  儲存
+                </button>
+              </div>
+            </form>
+          </article>
+        `;
+      }
+
+      function addNewPerson() {
+        const newRec = {
+          id: generateId(),
+          name: '',
+          id1Label: '證件編號 1',
+          id1Number: '',
+          id2Label: '證件編號 2',
+          id2Number: '',
+          phone: '',
+          pinned: false,
+          isSample: false,
+          updatedAt: Date.now()
+        };
+        records.unshift(newRec);
+        editingIds.add(newRec.id);
+        draftNewIds.add(newRec.id);
+        renderCards();
+
+        const nameInput = document.getElementById('name_' + newRec.id);
+        if (nameInput) {
+          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => nameInput.focus(), 120);
+        }
+      }
+
+      function saveEditForm(formEl) {
+        const id = formEl.dataset.formId;
+        const idx = records.findIndex((r) => r.id === id);
+        if (idx === -1) return;
+
+        const name = formEl.elements.name.value.trim();
+        const id1Label = formEl.elements.id1Label.value.trim() || '證件編號 1';
+        const id1Number = formEl.elements.id1Number.value.trim();
+        const id2Label = formEl.elements.id2Label.value.trim() || '證件編號 2';
+        const id2Number = formEl.elements.id2Number.value.trim();
+        const phone = formEl.elements.phone.value.trim();
+
+        const errEl = document.getElementById('error_' + id);
+        if (!name && !id1Number && !id2Number && !phone) {
+          if (errEl) errEl.classList.add('visible');
+          formEl.elements.name.focus();
+          return;
+        }
+        if (errEl) errEl.classList.remove('visible');
+
+        records[idx] = {
+          ...records[idx],
+          name,
+          id1Label,
+          id1Number,
+          id2Label,
+          id2Number,
+          phone,
+          isSample: false,
+          updatedAt: Date.now()
+        };
+
+        editingIds.delete(id);
+        draftNewIds.delete(id);
+        expandedIds.add(id);
+        saveRecords();
+        renderCards();
+        showToast('已儲存「' + (name || '人員資料') + '」');
+      }
+
+      function cancelEdit(id) {
+        if (draftNewIds.has(id)) {
+          records = records.filter((r) => r.id !== id);
+          draftNewIds.delete(id);
+        }
+        editingIds.delete(id);
+        renderCards();
+      }
+
+      function requestDelete(id) {
+        const rec = records.find((r) => r.id === id);
+        if (!rec) return;
+        openConfirm(
+          '確定刪除「' + (rec.name || '未命名人員') + '」嘅所有資料嗎？刪除後無法復原。',
+          () => {
+            records = records.filter((r) => r.id !== id);
+            editingIds.delete(id);
+            draftNewIds.delete(id);
+            expandedIds.delete(id);
+            saveRecords();
+            renderCards();
+            showToast('已刪除資料');
+          }
+        );
+      }
+
+      function togglePin(id) {
+        const rec = records.find((r) => r.id === id);
+        if (!rec) return;
+        rec.pinned = !rec.pinned;
+        saveRecords();
+        renderCards();
+        showToast(rec.pinned ? '已置頂「' + (rec.name || '人員') + '」' : '已取消置頂');
+      }
+
+      // Modals
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openConfirm(message, onConfirm) {
+        document.getElementById('confirmMessage').textContent = message;
+        pendingConfirmCallback = onConfirm;
+        openModal('confirmModal');
+      }
+
+      // Downloads for PWA / Backup
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportJson() {
+        const cleanRecords = records.filter((r) => !draftNewIds.has(r.id));
+        const payload = {
+          app: '證件快抄',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          records: cleanRecords
+        };
+        const dateStr = new Date().toISOString().slice(0, 10);
+        downloadFile(`id-quick-copy-backup-${dateStr}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+        showToast(`已匯出 ${cleanRecords.length} 筆備份資料`);
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(String(e.target.result || ''));
+            const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+            if (!list) {
+              showToast('JSON 格式唔正確，無法匯入');
+              return;
+            }
+            const map = new Map(records.filter((r) => !draftNewIds.has(r.id)).map((r) => [r.id, r]));
+            let count = 0;
+            list.forEach((raw) => {
+              if (raw && typeof raw === 'object') {
+                const normalized = normalizeRecord(raw);
+                normalized.isSample = false;
+                map.set(normalized.id, normalized);
+                count++;
+              }
+            });
+            records = Array.from(map.values());
+            editingIds.clear();
+            draftNewIds.clear();
+            saveRecords();
+            renderCards();
+            closeModal('backupModal');
+            showToast(`成功匯入 ${count} 筆資料`);
+          } catch (_) {
+            showToast('讀取 JSON 檔案失敗');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Android PWA Install Helpers
+      function isStandaloneMode() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+
+      function hideInstallButton() {
+        const btn = document.getElementById('btn-install-pwa');
+        if (btn) btn.style.display = 'none';
+      }
+
+      function showPWADialog(msg) {
+        const msgEl = document.getElementById('pwaInstallMsg');
+        const statusEl = document.getElementById('pwaInstallStatus');
+        if (msgEl && msg) {
+          msgEl.textContent = msg;
+        }
+        if (statusEl) {
+          statusEl.textContent = deferredPrompt
+            ? '瀏覽器已準備好，按下「加入主畫面」就會立即彈出系統確認視窗。'
+            : '按下「加入主畫面」後，若目前瀏覽器支援系統捷徑建立，會立即彈出確認視窗。';
+        }
+        openModal('installModal');
+      }
+
+      function installPWA() {
+        showPWADialog('是否將「證件快抄」加入主畫面，以獨立 App 模式使用？');
+      }
+
+      async function confirmInstallPWA() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+              deferredPrompt = null;
+              closeModal('installModal');
+              showToast('已將「證件快抄」加入主畫面');
+              return;
+            }
+          } catch (_) {
+            // ignore cancelled/failed prompt
+          }
+          closeModal('installModal');
+          return;
+        }
+
+        const statusEl = document.getElementById('pwaInstallStatus');
+        if (statusEl) {
+          statusEl.textContent = '目前預覽視窗未能直接觸發系統「加入主畫面」提示；喺支援嘅 HTTPS 網址或獨立瀏覽器分頁開啟時，按此掣就會直接彈出確認。';
+        }
+        showToast('目前預覽環境未能直接加入主畫面');
+      }
+
+      // Event Listeners
+      function bindEvents() {
+        document.getElementById('btnAddPerson').addEventListener('click', addNewPerson);
+        document.getElementById('fabAdd').addEventListener('click', addNewPerson);
+
+        document.getElementById('btnMaskToggle').addEventListener('click', () => {
+          settings.maskIds = !settings.maskIds;
+          saveSettings();
+          applyMaskIcon();
+          renderCards();
+          showToast(settings.maskIds ? '已開啟私隱遮蔽（姓名只顯示最後一字，頭像保留姓氏）' : '已關閉私隱遮蔽');
+        });
+
+        document.getElementById('btnThemeToggle').addEventListener('click', () => {
+          settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+          saveSettings();
+          applyTheme();
+        });
+
+        document.getElementById('btn-install-pwa').addEventListener('click', installPWA);
+
+        document.getElementById('btnToggleAll').addEventListener('click', () => {
+          const viewableFiltered = getFilteredRecords().filter((r) => !editingIds.has(r.id));
+          const allExpanded = viewableFiltered.length > 0 && viewableFiltered.every((r) => expandedIds.has(r.id));
+          viewableFiltered.forEach((r) => {
+            if (allExpanded) {
+              expandedIds.delete(r.id);
+            } else {
+              expandedIds.add(r.id);
+            }
+          });
+          renderCards();
+        });
+
+        document.getElementById('btnBackup').addEventListener('click', () => {
+          openModal('backupModal');
+        });
+
+        document.getElementById('btnTriggerNativeInstall').addEventListener('click', confirmInstallPWA);
+
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+        document.getElementById('btnImportJson').addEventListener('click', () => {
+          const input = document.getElementById('importFileInput');
+          input.value = '';
+          input.click();
+        });
+        document.getElementById('importFileInput').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleImportFile(e.target.files[0]);
+          }
+        });
+
+        document.getElementById('btnClearAll').addEventListener('click', () => {
+          closeModal('backupModal');
+          openConfirm('確定清空本機所有人員同證件資料嗎？建議先匯出 JSON 備份。', () => {
+            records = [];
+            editingIds.clear();
+            draftNewIds.clear();
+            expandedIds.clear();
+            saveRecords();
+            renderCards();
+            showToast('已清空所有資料');
+          });
+        });
+
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          closeModal('confirmModal');
+          if (typeof pendingConfirmCallback === 'function') {
+            const cb = pendingConfirmCallback;
+            pendingConfirmCallback = null;
+            cb();
+          }
+        });
+
+        // Close modal handlers
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) backdrop.classList.remove('open');
+          });
+        });
+
+        // Search
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value;
+          searchClear.classList.toggle('visible', Boolean(searchQuery));
+          renderCards();
+        });
+        searchClear.addEventListener('click', () => {
+          searchQuery = '';
+          searchInput.value = '';
+          searchClear.classList.remove('visible');
+          searchInput.focus();
+          renderCards();
+        });
+
+        // Event delegation for card actions
+        const cardsList = document.getElementById('cardsList');
+        cardsList.addEventListener('click', (e) => {
+          const target = e.target.closest('[data-action]');
+          if (!target) return;
+
+          const action = target.dataset.action;
+          const id = target.dataset.id;
+
+          if (action === 'toggle-expand') {
+            if (expandedIds.has(id)) {
+              expandedIds.delete(id);
+            } else {
+              expandedIds.add(id);
+            }
+            renderCards();
+          } else if (action === 'copy-btn') {
+            if (target.disabled) return;
+            copyText(target.dataset.value, target.dataset.label, target);
+          } else if (action === 'copy-field') {
+            const row = target.closest('.field-row');
+            const copyBtn = row ? row.querySelector('.copy-btn') : null;
+            copyText(target.dataset.value, target.dataset.label, copyBtn);
+          } else if (action === 'edit') {
+            editingIds.add(id);
+            renderCards();
+            const nameInput = document.getElementById('name_' + id);
+            if (nameInput) nameInput.focus();
+          } else if (action === 'cancel') {
+            cancelEdit(id);
+          } else if (action === 'delete') {
+            requestDelete(id);
+          } else if (action === 'pin') {
+            togglePin(id);
+          } else if (action === 'preset-label') {
+            const input = document.getElementById(target.dataset.target + '_' + id);
+            if (input) {
+              input.value = target.dataset.label;
+              input.focus();
+            }
+          }
+        });
+
+        cardsList.addEventListener('submit', (e) => {
+          const form = e.target.closest('form[data-form-id]');
+          if (!form) return;
+          e.preventDefault();
+          saveEditForm(form);
+        });
+
+        // PWA standalone detection & events
+        if (isStandaloneMode()) {
+          hideInstallButton();
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredPrompt = null;
+          hideInstallButton();
+          showToast('已成功加入主畫面！');
+        });
+
+        // Register Service Worker if served over HTTPS / http localhost
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {
+            // Standalone single-file mode without external sw.js
+          });
+        }
+
+        // Escape key closes open modal
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          }
+        });
+      }
+
+      // Initialize
+      loadState();
+      applyTheme();
+      applyMaskIcon();
+      bindEvents();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
